@@ -12,7 +12,7 @@ Small Go service (stdlib + `golang.org/x/net/netutil`): tells you your public IP
 
 **Never write here:** hostnames or IPs of the origin fleet · SSH users, key paths, container/user IDs · registry or cloud credentials, even redacted · log destinations, monitoring endpoints, account numbers · anything about *other* alt.org services · vulnerability detail for an unfixed bug in this app.
 
-**That material lives in `DrewHome/docs/myip.blue.md` (the single ops home) and `DrewHome/docs/hosts/myip.md`** — the private control repo. Write host/deploy/security-posture facts *there*, and reference them here only as "see the control repo", never by content.
+**That material lives in `DrewHome/docs/myip.blue.md` (the single ops home) and `DrewHome/docs/hosts/myip/`** — the private control repo. Write host/deploy/security-posture facts *there*, and reference them here only as "see the control repo", never by content.
 
 ⚠️ The rule is not "don't write secrets" — it is **don't write operational detail**. A hostname is not a secret and is still a gift to someone probing the box. When unsure which repo a fact belongs in: **it goes in the private one.**
 
@@ -54,7 +54,7 @@ Doc conventions in full → **`/d:docs`**, which also runs the end-of-session pa
 | `GET /html` | The HTML page, forced, whatever the client asked for. |
 | `GET /docs` , `/llms.txt` | The docs as markdown served `text/plain`. Byte-identical at both paths. |
 | `GET /robots.txt` | Permissive (`Allow: /`), with a comment pointing crawlers at `/llms.txt`. |
-| `GET /.well-known/security.txt` | RFC 9116, compiled in (`securityTxt`). ⚠️ **`Expires` is a live obligation** — a test fails the build once it passes, and the same date is published by 33 other zones out-of-band, so renew both together. |
+| `GET /.well-known/security.txt` | RFC 9116, compiled in (`securityTxt`). ⚠️ **`Expires` is a live obligation** — a test fails the build once it passes, and the same date is published by the other zones out-of-band, so renew both together. |
 | `GET /static/*` | Static files. Currently just `blue.jpg`, linked from the page footer. |
 | anything else | `404` with the body `Sorry! Blue can't find that!` (non-GET/HEAD → `405`, same body) |
 
